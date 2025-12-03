@@ -1,23 +1,4 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-*.egg
-
 # Virtual environments
 venv/
 env/
 .venv/
-
-# Data / models / logs
-data/*.csv
-model/*.pkl
-logs/
-catboost_info/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# OS
-.DS_Store
-Thumbs.db

@@ -1,0 +1,106 @@
+2025-11-29 23:42:37,518 - INFO - ===== Prediction Started =====
+2025-11-29 23:42:37,518 - INFO - Loading trained model: model/loan_model_XGBoost.pkl
+2025-11-29 23:42:38,366 - INFO - Model loaded successfully.
+2025-11-29 23:42:38,366 - INFO - ===== ENCODER CATEGORIES (TRAINING) =====
+2025-11-29 23:42:38,367 - INFO - Column 0: ['Female' 'Male']
+2025-11-29 23:42:38,367 - INFO - Column 1: ['No' 'Yes']
+2025-11-29 23:42:38,367 - INFO - Column 2: ['0' '1' '2' '4']
+2025-11-29 23:42:38,367 - INFO - Column 3: ['Graduate' 'Not Graduate']
+2025-11-29 23:42:38,367 - INFO - Column 4: ['No' 'Yes']
+2025-11-29 23:42:38,367 - INFO - Column 5: ['Rural' 'Semiurban' 'Urban']
+2025-11-29 23:42:38,367 - INFO - Loading test dataset: data/test.csv
+2025-11-29 23:42:38,370 - INFO - Test dataset shape: (10, 12)
+2025-11-29 23:42:38,374 - INFO - Test data BEFORE preprocessing:
+   Gender Married  Dependents     Education Self_Employed  ApplicantIncome  CoapplicantIncome  LoanAmount  Loan_Amount_Term  Credit_History Property_Area Loan_Status
+0    Male     Yes           1      Graduate           Yes            10000                0.0       155.0             360.0             1.0         Rural           N
+1    Male     Yes           0      Graduate            No             5695             4167.0       175.0             360.0             1.0     Semiurban           Y
+2  Female     Yes           2      Graduate            No             1378             1881.0       167.0             360.0             1.0         Urban           N
+3    Male      No           0      Graduate            No             4095             3447.0       151.0             360.0             1.0         Rural           Y
+4  Female      No           1      Graduate            No             2600                0.0       160.0             360.0             1.0         Urban           N
+5    Male     Yes           0      Graduate            No             3000             2000.0       150.0             360.0             1.0         Urban           Y
+6    Male      No           0  Not Graduate            No             2333             1516.0        86.0             360.0             1.0         Urban           Y
+7  Female      No           0      Graduate           Yes             4000                0.0       110.0             360.0             1.0         Rural           N
+8    Male     Yes           2      Graduate            No             5821                0.0       180.0             360.0             1.0     Semiurban           Y
+9  Female      No           3      Graduate            No             2023                0.0       110.0             360.0             1.0         Urban           N
+2025-11-29 23:42:38,374 - INFO - Applying missing value preprocessing...
+2025-11-29 23:42:38,376 - INFO - Applying log features...
+2025-11-29 23:42:38,380 - INFO - Test data AFTER preprocessing:
+   Gender Married  Dependents     Education Self_Employed  Credit_History Property_Area Loan_Status  ApplicantIncomelog  LoanAmountlog  Loan_Amount_Term_log  Total_Income_log
+0    Male     Yes           1      Graduate           Yes             1.0         Rural           N            9.210440       5.049856              5.888878          9.210440
+1    Male     Yes           0      Graduate            No             1.0     Semiurban           Y            8.647519       5.170484              5.888878          9.196546
+2  Female     Yes           2      Graduate            No             1.0         Urban           N            7.229114       5.123964              5.888878          8.089482
+3    Male      No           0      Graduate            No             1.0         Rural           Y            8.317766       5.023881              5.888878          8.928375
+4  Female      No           1      Graduate            No             1.0         Urban           N            7.863651       5.081404              5.888878          7.863651
+5    Male     Yes           0      Graduate            No             1.0         Urban           Y            8.006701       5.017280              5.888878          8.517393
+6    Male      No           0  Not Graduate            No             1.0         Urban           Y            7.755339       4.465908              5.888878          8.255828
+7  Female      No           0      Graduate           Yes             1.0         Rural           N            8.294300       4.709530              5.888878          8.294300
+8    Male     Yes           2      Graduate            No             1.0     Semiurban           Y            8.669399       5.198497              5.888878          8.669399
+9  Female      No           3      Graduate            No             1.0         Urban           N            7.612831       4.709530              5.888878          7.612831
+2025-11-29 23:42:38,380 - INFO - Validating columns...
+2025-11-29 23:42:38,380 - INFO - All required columns are present.
+2025-11-29 23:42:38,381 - INFO - Dropped column: Loan_Status
+2025-11-29 23:42:38,383 - INFO - Final test data BEFORE model prediction:
+   Gender Married  Dependents     Education Self_Employed  Credit_History Property_Area  ApplicantIncomelog  LoanAmountlog  Loan_Amount_Term_log  Total_Income_log
+0    Male     Yes           1      Graduate           Yes             1.0         Rural            9.210440       5.049856              5.888878          9.210440
+1    Male     Yes           0      Graduate            No             1.0     Semiurban            8.647519       5.170484              5.888878          9.196546
+2  Female     Yes           2      Graduate            No             1.0         Urban            7.229114       5.123964              5.888878          8.089482
+3    Male      No           0      Graduate            No             1.0         Rural            8.317766       5.023881              5.888878          8.928375
+4  Female      No           1      Graduate            No             1.0         Urban            7.863651       5.081404              5.888878          7.863651
+5    Male     Yes           0      Graduate            No             1.0         Urban            8.006701       5.017280              5.888878          8.517393
+6    Male      No           0  Not Graduate            No             1.0         Urban            7.755339       4.465908              5.888878          8.255828
+7  Female      No           0      Graduate           Yes             1.0         Rural            8.294300       4.709530              5.888878          8.294300
+8    Male     Yes           2      Graduate            No             1.0     Semiurban            8.669399       5.198497              5.888878          8.669399
+9  Female      No           3      Graduate            No             1.0         Urban            7.612831       4.709530              5.888878          7.612831
+2025-11-29 23:42:38,383 - INFO - Making predictions...
+2025-11-29 23:42:38,387 - INFO - Reordered test data (final):
+   Gender Married Dependents Education Self_Employed Property_Area  ApplicantIncomelog  LoanAmountlog  Loan_Amount_Term_log  Total_Income_log  Credit_History
+0    Male     Yes          1  Graduate           Yes         Rural            9.210440       5.049856              5.888878          9.210440             1.0
+1    Male     Yes          0  Graduate            No     Semiurban            8.647519       5.170484              5.888878          9.196546             1.0
+2  Female     Yes          2  Graduate            No         Urban            7.229114       5.123964              5.888878          8.089482             1.0
+3    Male      No          0  Graduate            No         Rural            8.317766       5.023881              5.888878          8.928375             1.0
+4  Female      No          1  Graduate            No         Urban            7.863651       5.081404              5.888878          7.863651             1.0
+2025-11-29 23:42:38,389 - ERROR - Error during prediction: Found unknown categories ['3'] in column 2 during transform
+2025-11-30 00:01:44,153 - INFO - ===== Prediction Started =====
+2025-11-30 00:01:44,154 - INFO - Loading trained model: model/loan_model_XGBoost.pkl
+2025-11-30 00:01:45,003 - INFO - Model loaded successfully.
+2025-11-30 00:01:45,007 - INFO - Test dataset loaded: (10, 12)
+2025-11-30 00:01:45,010 - INFO - Test data (head):
+   Gender Married  Dependents     Education Self_Employed  ApplicantIncome  CoapplicantIncome  LoanAmount  Loan_Amount_Term  Credit_History Property_Area Loan_Status
+0    Male     Yes           1      Graduate           Yes            10000                0.0       155.0             360.0             1.0         Rural           N
+1    Male     Yes           0      Graduate            No             5695             4167.0       175.0             360.0             1.0     Semiurban           Y
+2  Female     Yes           2      Graduate            No             1378             1881.0       167.0             360.0             1.0         Urban           N
+3    Male      No           0      Graduate            No             4095             3447.0       151.0             360.0             1.0         Rural           Y
+4  Female      No           1      Graduate            No             2600                0.0       160.0             360.0             1.0         Urban           N
+5    Male     Yes           0      Graduate            No             3000             2000.0       150.0             360.0             1.0         Urban           Y
+6    Male      No           0  Not Graduate            No             2333             1516.0        86.0             360.0             1.0         Urban           Y
+7  Female      No           0      Graduate           Yes             4000                0.0       110.0             360.0             1.0         Rural           N
+8    Male     Yes           2      Graduate            No             5821                0.0       180.0             360.0             1.0     Semiurban           Y
+9  Female      No           3      Graduate            No             2023                0.0       110.0             360.0             1.0         Urban           N
+2025-11-30 00:01:45,012 - INFO - Dropped column from input: Loan_Status
+2025-11-30 00:01:45,012 - INFO - Running model.predict() — pipeline includes preprocessing.
+2025-11-30 00:01:45,021 - INFO - Numeric predictions (sample): [1, 1, 0, 1, 0, 1, 1, 1, 1, 0]
+2025-11-30 00:01:45,021 - INFO - Label predictions (sample): ['Y', 'Y', 'N', 'Y', 'N', 'Y', 'Y', 'Y', 'Y', 'N']
+2025-11-30 00:01:45,025 - INFO - Predictions saved to data/predictions.csv
+2025-11-30 00:01:45,025 - INFO - ===== Prediction Finished =====
+2025-11-30 00:06:38,104 - INFO - ===== Prediction Started =====
+2025-11-30 00:06:38,104 - INFO - Loading trained model: model/loan_model_XGBoost.pkl
+2025-11-30 00:06:38,999 - INFO - Model loaded successfully.
+2025-11-30 00:06:39,003 - INFO - Test dataset loaded: (10, 12)
+2025-11-30 00:06:39,006 - INFO - Test data (head):
+   Gender Married  Dependents     Education Self_Employed  ApplicantIncome  CoapplicantIncome  LoanAmount  Loan_Amount_Term  Credit_History Property_Area Loan_Status
+0    Male     Yes           1      Graduate           Yes            10000                0.0       155.0             360.0             1.0         Rural           N
+1    Male     Yes           0      Graduate            No             5695             4167.0       175.0             360.0             1.0     Semiurban           Y
+2  Female     Yes           2      Graduate            No             1378             1881.0       167.0             360.0             1.0         Urban           N
+3    Male      No           0      Graduate            No             4095             3447.0       151.0             360.0             1.0         Rural           Y
+4  Female      No           1      Graduate            No             2600                0.0       160.0             360.0             1.0         Urban           N
+5    Male     Yes           0      Graduate            No             3000             2000.0       150.0             360.0             1.0         Urban           Y
+6    Male      No           0  Not Graduate            No             2333             1516.0        86.0             360.0             1.0         Urban           Y
+7  Female      No           0      Graduate           Yes             4000                0.0       110.0             360.0             1.0         Rural           N
+8    Male     Yes           2      Graduate            No             5821                0.0       180.0             360.0             1.0     Semiurban           Y
+9  Female      No           3      Graduate            No             2023                0.0       110.0             360.0             1.0         Urban           N
+2025-11-30 00:06:39,007 - INFO - Dropped column from input: Loan_Status
+2025-11-30 00:06:39,007 - INFO - Running model.predict() — pipeline includes preprocessing.
+2025-11-30 00:06:39,016 - INFO - Numeric predictions (sample): [1, 1, 0, 1, 0, 1, 1, 1, 1, 0]
+2025-11-30 00:06:39,016 - INFO - Label predictions (sample): ['Y', 'Y', 'N', 'Y', 'N', 'Y', 'Y', 'Y', 'Y', 'N']
+2025-11-30 00:06:39,019 - INFO - Predictions saved to data/predictions.csv
+2025-11-30 00:06:39,019 - INFO - ===== Prediction Finished =====
