@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-# loan-prediction
-This project implements a complete end-to-end Machine Learning pipeline to predict whether a loan application should be approved (Y) or rejected (N).
-=======
 ## 📘 Loan Prediction – Machine Learning Project
 ## 📝 Project Overview
 
@@ -271,4 +267,3 @@ This project is licensed under the **MIT License**.
 
 If this project helped you, please ⭐ the repo to support further development!
 
->>>>>>> 7dff558 (Initial commit: restore project after .git removal)
